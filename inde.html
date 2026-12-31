@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petal & Stem – Flower Shop</title>
+<style>
+  :root{
+    --leaf:#2f5d3a; --bloom:#d6457a; --blush:#fde8ef; --ink:#23302a; --white:#fff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,serif;color:var(--ink);background:var(--white);line-height:1.6}
+  header{display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:var(--white);position:sticky;top:0;box-shadow:0 1px 6px rgba(0,0,0,.08)}
+  .logo{font-size:1.5rem;color:var(--bloom);font-weight:bold}
+  nav a{margin-left:20px;text-decoration:none;color:var(--ink)}
+  nav a:hover{color:var(--bloom)}
+  .hero{background:var(--blush);padding:90px 6%;text-align:center}
+  .hero h1{font-size:2.6rem;color:var(--leaf);margin-bottom:12px}
+  .hero p{max-width:520px;margin:0 auto 24px}
+  .btn{display:inline-block;background:var(--bloom);color:#fff;padding:12px 28px;border:none;border-radius:6px;cursor:pointer;font-size:1rem;text-decoration:none}
+  .btn:hover{background:#b8336a}
+  section{padding:60px 6%}
+  h2{text-align:center;color:var(--leaf);margin-bottom:30px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+  .card{border:1px solid #eee;border-radius:10px;padding:18px;text-align:center}
+  .card .emoji{font-size:3.5rem}
+  .card h3{margin:8px 0 4px}
+  .price{color:var(--bloom);font-weight:bold;margin-bottom:10px}
+  #cartBar{position:fixed;bottom:16px;right:16px;background:var(--leaf);color:#fff;padding:10px 18px;border-radius:30px}
+  .contact{background:var(--blush)}
+  form{max-width:420px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+  input,textarea{padding:10px;border:1px solid #ccc;border-radius:6px;font:inherit}
+  #msg{text-align:center;color:var(--leaf);margin-top:10px}
+  footer{text-align:center;padding:20px;background:var(--leaf);color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🌸 Petal &amp; Stem</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<div class="hero" id="home">
+  <h1>Fresh flowers, delivered the same day</h1>
+  <p>Hand-tied bouquets for birthdays, weddings and every little occasion.</p>
+  <a href="#shop" class="btn">Shop bouquets</a>
+</div>
+
+<section id="shop">
+  <h2>Our bouquets</h2>
+  <div class="grid">
+    <div class="card"><div class="emoji">🌹</div><h3>Red Roses</h3><div class="price">₹499</div><button class="btn" onclick="addToCart(499)">Add to cart</button></div>
+    <div class="card"><div class="emoji">🌻</div><h3>Sunflowers</h3><div class="price">₹349</div><button class="btn" onclick="addToCart(349)">Add to cart</button></div>
+    <div class="card"><div class="emoji">🌷</div><h3>Tulip Mix</h3><div class="price">₹599</div><button class="btn" onclick="addToCart(599)">Add to cart</button></div>
+    <div class="card"><div class="emoji">💐</div><h3>Wedding Bouquet</h3><div class="price">₹1299</div><button class="btn" onclick="addToCart(1299)">Add to cart</button></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Place a custom order</h2>
+  <form id="orderForm">
+    <input type="text" id="name" placeholder="Your name" required>
+    <input type="tel" id="phone" placeholder="Phone number" pattern="[0-9]{10}" title="Enter 10 digits" required>
+    <textarea id="note" rows="3" placeholder="Tell us what you need"></textarea>
+    <button type="submit" class="btn">Send order</button>
+  </form>
+  <p id="msg"></p>
+</section>
+
+<div id="cartBar">🛒 <span id="count">0</span> items · ₹<span id="total">0</span></div>
+
+<footer>© 2026 Petal &amp; Stem · Open daily 8am–8pm</footer>
+
+<script>
+  let count = 0, total = 0;
+  function addToCart(price){
+    count++; total += price;
+    document.getElementById('count').textContent = count;
+    document.getElementById('total').textContent = total;
+  }
+  document.getElementById('orderForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = document.getElementById('name').value;
+    document.getElementById('msg').textContent = 'Thanks, ' + name + '! We will call you shortly.';
+    this.reset();
+  });
+</script>
+</body>
+</html>
